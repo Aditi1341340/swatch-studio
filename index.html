@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swatch Studio — Live Outfit Color Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <p class="eyebrow">Design Utility &middot; Live Garment Colorway Studio</p>
+    <h1>Swatch Studio</h1>
+    <p class="subtitle">
+      Pick a base color or preset to recolor a modern Hanbok-inspired silhouette live. Click any generated swatch card to copy its hex code.
+    </p>
+  </header>
+
+  <main class="container">
+    <section class="studio-workspace">
+
+      <!-- Left: Live Recoloring SVG Outfit -->
+      <div class="outfit-stage">
+        <span class="card-meta">Live Silhouette Preview</span>
+        <svg viewBox="0 0 260 390" class="outfit-svg" role="img" aria-label="Modern Hanbok outfit preview that changes color live">
+          <circle cx="130" cy="40" r="18" fill="#e6ddd2" />
+          <rect x="122" y="56" width="16" height="22" fill="#e6ddd2" />
+          <path id="svg-inner" d="M108 76 L130 120 L152 76 L160 80 L130 138 L100 80 Z" fill="#8f9bb3" stroke="#1c1b19" stroke-width="1.2" />
+          <path id="svg-skirt" d="M92 146 L168 146 L218 358 Q130 374 42 358 Z" fill="#3d525b" stroke="#1c1b19" stroke-width="1.4" />
+          <g stroke="rgba(28,27,25,0.22)" stroke-width="1.2" fill="none">
+            <line x1="104" y1="148" x2="72" y2="360" />
+            <line x1="118" y1="148" x2="104" y2="364" />
+            <line x1="130" y1="148" x2="130" y2="366" />
+            <line x1="142" y1="148" x2="156" y2="364" />
+            <line x1="156" y1="148" x2="188" y2="360" />
+          </g>
+          <rect id="svg-waist" x="90" y="142" width="80" height="14" rx="2" fill="#4f3d5b" stroke="#1c1b19" stroke-width="1.2" />
+          <path id="svg-jacket" d="M100 80 L50 102 Q34 150 42 198 L68 198 L76 126 L88 152 L172 152 L184 126 L192 198 L218 198 Q226 150 210 102 L160 80 L130 132 Z" fill="#3d405b" stroke="#1c1b19" stroke-width="1.4" stroke-linejoin="round" />
+          <rect id="svg-cuff-l" x="42" y="190" width="26" height="10" rx="2" fill="#8f9bb3" stroke="#1c1b19" stroke-width="1.1" />
+          <rect id="svg-cuff-r" x="192" y="190" width="26" height="10" rx="2" fill="#8f9bb3" stroke="#1c1b19" stroke-width="1.1" />
+          <g id="svg-tie" fill="#5b583d" stroke="#1c1b19" stroke-width="1.1">
+            <ellipse cx="144" cy="134" rx="7" ry="6" />
+            <path d="M138 134 Q120 124 122 140 Q124 146 139 138 Z" />
+            <path d="M142 139 L136 225 L146 228 L149 140 Z" />
+            <path d="M147 139 L154 210 L163 206 L152 137 Z" />
+          </g>
+        </svg>
+
+        <div class="legend-pills">
+          <span><strong>Jacket:</strong> Base</span>
+          <span><strong>Collar/Cuffs:</strong> Tint</span>
+          <span><strong>Skirt:</strong> Analogous</span>
+          <span><strong>Tie:</strong> Accent</span>
+        </div>
+      </div>
+
+      <!-- Right: Controls -->
+      <div class="picker-panel">
+        <div class="control-block">
+          <label for="base-color" class="card-meta">Base Garment Color</label>
+          <div class="picker-row">
+            <input type="color" id="base-color" value="#3d405b" aria-label="Pick base garment color" />
+            <input type="text" id="hex-input" value="#3D405B" maxlength="7" aria-label="Hex color code" />
+          </div>
+        </div>
+
+        <div class="control-block">
+          <span class="card-meta">Editorial Presets (Click to recolor outfit)</span>
+          <div class="preset-buttons">
+            <button class="preset-btn" data-hex="#3D405B" title="Navy Ink">
+              <span class="dot" style="background:#3D405B"></span> Navy Ink
+            </button>
+            <button class="preset-btn" data-hex="#8BA89E" title="Celadon">
+              <span class="dot" style="background:#8BA89E"></span> Celadon
+            </button>
+            <button class="preset-btn" data-hex="#C9BFB0" title="Warm Oat">
+              <span class="dot" style="background:#C9BFB0"></span> Warm Oat
+            </button>
+            <button class="preset-btn" data-hex="#6E2C36" title="Burgundy">
+              <span class="dot" style="background:#6E2C36"></span> Burgundy
+            </button>
+            <button class="preset-btn" data-hex="#4A4E4D" title="Charcoal">
+              <span class="dot" style="background:#4A4E4D"></span> Charcoal
+            </button>
+            <button class="preset-btn" data-hex="#D4A5A5" title="Muted Blush">
+              <span class="dot" style="background:#D4A5A5"></span> Blush
+            </button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <button id="shuffle-btn" class="shuffle-btn">↻ Randomize Colorway</button>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="palette-grid" class="palette-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built by Aditi Suryawanshi &middot; Interactive colorway simulator for fashion &amp; UI design workflows.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
